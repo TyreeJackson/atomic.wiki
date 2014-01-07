@@ -1,4 +1,3 @@
-# Coding Guidelines
 This document contains the coding standards for the AtomicStack projects. It contains both style guidelines and best practices for various middle tier and client front end code and other assets.  This document was written using the [Coding Guidelines - Mono](http://www.mono-project.com/Coding_Guidelines) as an outline.
 
 ## Style Guidelines (c#)
@@ -135,6 +134,7 @@ if (true)
 ### Object initialization
 
 ### Concise But Descriptive Enough Identifiers
+
 
 ## Best Practices
 
