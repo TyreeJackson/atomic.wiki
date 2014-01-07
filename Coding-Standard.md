@@ -7,4 +7,20 @@ Please adhere to the following guidelines so that we may maintain a seamless and
 ### Indentation
 Use 4 space tabs for writing your code.  Since we are using 4 space tabs nesting won't be as much of a problem as if we were using 8 space tabs.  However, it is still a good idea to use short circuitting techniques to reduce nesting. 
 
+Switch statements have the case indented one level in from the switch.
+
+`switch (x)
+{
+    case 'a':
+        ...
+    case 'b':
+        ...
+}`
+
+All code within blocks are indented one level in from its enclosing braces.
+
+`{
+    ...
+}`
+
 ## Best Practices
