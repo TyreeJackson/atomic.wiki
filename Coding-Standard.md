@@ -118,6 +118,24 @@ if (true)
     }
 ```
 
+### Multiline parameters
+
+### Whitespace
+
+### File Headers
+
+### Multiline Comments
+
+### Casing
+
+### Field/Property/Method Contexts (this)
+
+### Line lengths
+
+### Object initialization
+
+### Concise But Descriptive Enough Identifiers
+
 ## Best Practices
 
 The following practices are strongly encouraged and should be adhered to.
