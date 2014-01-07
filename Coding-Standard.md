@@ -39,4 +39,64 @@ public      SomeDefinedType     someDefinedTypeInstance = new SomeDefinedType();
 internal    string              someStringValue         = String.Empty;
 ```
 
+### Braces
+We are generally following the [Allman Style](http://en.wikipedia.org/wiki/Allman_style#Allman_style) for braces containing multiline blocks.  This means that all opening and closing brace pairs are expected to line up on the same tab stop when not occurring on the same line.  Each nested block is expected to indent to the next tab stop.  Braces may be omitted when the control statement is followed by a singular affected statement or a set of statements that chain back to the control statement.  Brace pairs may also be placed on the same line.  For example, all of the following are considered proper within these guidelines:
+
+```csharp
+public  int    SomeIntegerValue    { get { return 0; } }
+```
+
+```csharp
+if (true)
+for(;;) Debug.write("Does this code ever stop running?");
+```
+
+```csharp
+if (true)
+{
+    for(;;) Debug.write("Does this code ever stop running?");
+}
+```
+
+```csharp
+if (true)
+{
+    for(;;)
+    {
+        Debug.write("Does this code ever stop running?");
+    }
+}
+```
+
+```csharp
+if (true)
+{
+    for(;;)
+    {
+        switch (true)
+        {
+            case (false):
+                break;
+            default:
+                Debug.write("Does this code ever stop running?");
+        }
+    }
+}
+```
+
+The following examples are not considered proper within these guidelines:
+
+```casharp
+if (true) {
+    for(;;) {
+        Debug.write("Does this code ever stop running?");
+    }
+}
+```
+```casharp
+if (true) {
+    for(;;) {
+        Debug.write("Does this code ever stop running?");}}
+```
+
 ## Best Practices
