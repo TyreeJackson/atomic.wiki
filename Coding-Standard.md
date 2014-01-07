@@ -29,13 +29,14 @@ All code within blocks are indented one level in from its enclosing braces.
 
 ### Tab Stops
 
-Declaration statements that are grouped together should have the variable names lined up to the same tab-stop.
-Assignment statements grouped together should have the assignment operator (= sign) lined up to the same tab-stop.  These guidelines are compounded when assignments are performed in declaration statements.  For example:
+Tab stops are considered to occur at every 4th column (1,5,9,13,17,21,etc.).  Tab stops are used to provide easy column type visual scanning of important varying details of similar constructs.  The use of options and an IDE that supports current line highlighting is recommended to bridge individual lines that may be wider than normally expected due to adherence to the following Tab Stop guidelines. 
+
+Declaration statements that are grouped together should have the data types and variable names lined up to the same tab-stop.  Assignment statements grouped together should have the assignment operator (= sign) lined up to the same tab-stop.  These guidelines are compounded when assignments are performed in declaration statements.  For example:
 
 ```csharp
-int                 someIntegerValue        = 0;
-SomeDefinedType     someDefinedTypeInstance = new SomeDefinedType();
-string              someStringValue         = String.Empty;
+private     int                 someIntegerValue        = 0;
+public      SomeDefinedType     someDefinedTypeInstance = new SomeDefinedType();
+internal    string              someStringValue         = String.Empty;
 ```
 
 ## Best Practices
