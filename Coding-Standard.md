@@ -98,5 +98,20 @@ if (true) {
     for(;;) {
         Debug.write("Does this code ever stop running?");}}
 ```
+```csharp
+if (true)
+    {
+    for(;;)
+        {
+        switch (true)
+            {
+            case (false):
+                break;
+            default:
+                Debug.write("Does this code ever stop running?");
+            }
+        }
+    }
+```
 
 ## Best Practices
