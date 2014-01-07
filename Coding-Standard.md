@@ -40,10 +40,14 @@ internal    string              someStringValue         = String.Empty;
 ```
 
 ### Braces
-We are generally following the [Allman Style](http://en.wikipedia.org/wiki/Allman_style#Allman_style) for braces containing multiline blocks.  This means that all opening and closing brace pairs are expected to line up on the same tab stop when not occurring on the same line.  Each nested block is expected to indent to the next tab stop.  Braces may be omitted when the control statement is followed by a singular affected statement or a set of statements that chain back to the control statement.  Brace pairs may also be placed on the same line.  For example, all of the following are considered proper within these guidelines:
+We are generally following the [Allman Style](http://en.wikipedia.org/wiki/Allman_style#Allman_style) for braces containing multiline blocks.  This means that all opening and closing brace pairs are expected to line up on the same tab stop when not occurring on the same line.  Each nested block is expected to indent to the next tab stop.  Vertical spacing should not be much of an issue within this project since we should be adhering to clean coding principles which should result in very small, lightweight functions with very low cyclomatic complexity.  Despite this, braces may be omitted when the control statement is followed by a singular affected statement or a set of statements that chain back to the control statement.  Also, brace pairs may be placed on the same line for single line functions and property methods.  For example, all of the following are considered proper within these guidelines:
 
 ```csharp
 public  int    SomeIntegerValue    { get { return 0; } }
+```
+
+```csharp
+public  int    Add(int x, int y)   { return x+y; }
 ```
 
 ```csharp
@@ -115,3 +119,11 @@ if (true)
 ```
 
 ## Best Practices
+
+The following practices are strongly encouraged and should be adhered to.
+
+### Separation of Concerns
+
+### Clean Coding
+
+### Top/Down Design and Development
