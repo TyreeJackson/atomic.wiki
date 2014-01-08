@@ -170,6 +170,27 @@ public  IndexedList
 :
         base(getKeyProperty)                            { this.getKeyProperty = getKeyProperty; }
 ```
+The following is not considered proper according to these guidelines:
+```csharp
+public
+partial class   Entity<tCriteria, tModification,
+                tSelection>
+        where   tCriteria   : Entity<tCriteria, tModification, tSelection>.EntityCriteria
+{
+}
+```
+```csharp
+public
+abstract
+partial
+class       IndexedList<tIndexedList, tIndexKeyType, tIndexedItem> : Atom<tIndexedList, System.Func
+            <tIndexedItem, IndexedList<tIndexedList, tIndexKeyType, tIndexedItem>.KeyProperty>>,
+            IList<tIndexedItem>, IXmlSerializable
+where       tIndexedList                : IndexedList<tIndexedList, tIndexKeyType, tIndexedItem>
+where       tIndexKeyType               : System.IEquatable<tIndexKeyType>
+{
+}
+```
 
 ### Multiline Parameters
 When you need to wrap parameters across multiple lines, wrap the opening parenthesis to the next line and same tab stop as the method name.  Then wrap the first parameter onto the next line and indented to the next tab stop.  Wrap all other parameters to new lines and the same tab stop.  Wrap the closing parenthesis to the next line and the same tab stop as the opening parenthesis.  The following examples are considered proper within these guidelines.
