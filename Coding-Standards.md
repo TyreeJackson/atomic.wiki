@@ -256,10 +256,13 @@ TBD
 The following practices are strongly encouraged and should be adhered to.
 
 ### Separation of Concerns
-TBD
+Please review the following Wikipedia page on the topic of [Separation of Concerns](http://en.wikipedia.org/wiki/Separation_of_concerns).
 
 ### Clean Coding
-TBD
+On the subject of clean coding, please refer to the following [blog post by Cory House](http://blog.pluralsight.com/7-reasons-clean-code-matters) as to why it is important.  You might also want to consider checking out his pluralsight course [Clean Code: Writing Code for Humans](http://pluralsight.com/training/Courses/TableOfContents/writing-clean-code-humans).
 
-### Top/Down Design and Development
-TBD
+### Tier Down Design and Development
+This topic is one that there may not be an appropriate resource for.  There will be an upcoming post or two regarding this evolutionary approach to designing and developing applications.  The posts will cover the use of functional prototyping to facilitate the creation of high fidelity prototypes whose functionality and behavior are theoretically indistinguishable from a more complete implementation without all of the effort of such.  They will also cover the artifacts produced at each boundary and how this helps to reduce the effort in designing a complete system without continually returning to the drawing board and without requiring one to keep the big picture in mind all of the time.
+
+
+
