@@ -116,9 +116,63 @@ if (true)
         }
     }
 ```
+### Generics Parameters/Arguments
+When you need to wrap Generic parameter declarations and type arguments, wrap the opening angle bracket to the next line and the same tab stop as the Generic type.  Then wrap the first parameter/argument onto the next line and indented to the next tab stop.  Wrap all other parameters to new lines and the same tab stop.  Wrap the closing angle bracket to the next line and the same tab stop as the opening angle bracket.  The following examples are considered proper within these guidelines.
 
-### Multiline parameters
-When you need to wrap parameters across multiple lines, wrap the first parenthesis first to the same tab stop as the method name.  Then wrap the first parameter onto the next line and indent to the next tab stop.  Wrap all other parameters to new lines and the same tab stop.  Wrap the closing parenthesis to a new line and to the same tab stop as the opening parenthesis.  The following example is considered proper within these guidelines.
+```csharp
+public
+partial class   Entity
+                <
+                    tCriteria,
+                    tModification,
+                    tSelection
+                >
+        where   tCriteria   : Entity<tCriteria, tModification, tSelection>.EntityCriteria
+{
+}
+```
+```csharp
+public
+abstract
+partial
+class       IndexedList<tIndexedList, tIndexKeyType, tIndexedItem>
+:
+            Atom
+            <
+                tIndexedList, 
+                System.Func
+                <
+                    tIndexedItem, 
+                    IndexedList
+                    <
+                        tIndexedList, 
+                        tIndexKeyType,
+                        tIndexedItem
+                    >.KeyProperty
+                >
+            >,
+            IList<tIndexedItem>, 
+            IXmlSerializable
+where       tIndexedList                : IndexedList<tIndexedList, tIndexKeyType, tIndexedItem>
+where       tIndexKeyType               : System.IEquatable<tIndexKeyType>
+{
+}
+```
+```csharp
+public  IndexedList
+        (
+            System.Func
+            <
+                tIndexedItem, 
+                KeyProperty
+            >                   getKeyProperty
+        ) 
+:
+        base(getKeyProperty)                            { this.getKeyProperty = getKeyProperty; }
+```
+
+### Multiline Parameters
+When you need to wrap parameters across multiple lines, wrap the opening parenthesis to the next line and same tab stop as the method name.  Then wrap the first parameter onto the next line and indented to the next tab stop.  Wrap all other parameters to new lines and the same tab stop.  Wrap the closing parenthesis to the next line and the same tab stop as the opening parenthesis.  The following examples are considered proper within these guidelines.
 
 ```csharp
 public  int Add
