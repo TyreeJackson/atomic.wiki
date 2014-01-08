@@ -229,21 +229,26 @@ public  int Add(int x,
 ```
 
 
-### Whitespace
-
 ### File Headers
+TBD
 
 ### Multiline Comments
+TBD
 
 ### Casing
+TBD
 
 ### Field/Property/Method Contexts (this)
+TBD
 
 ### Line lengths
+TBD
 
 ### Object initialization
+TBD
 
 ### Concise But Descriptive Enough Identifiers
+TBD
 
 
 ## Best Practices
@@ -251,7 +256,10 @@ public  int Add(int x,
 The following practices are strongly encouraged and should be adhered to.
 
 ### Separation of Concerns
+TBD
 
 ### Clean Coding
+TBD
 
 ### Top/Down Design and Development
+TBD
