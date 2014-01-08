@@ -118,6 +118,41 @@ if (true)
 ```
 
 ### Multiline parameters
+When you need to wrap parameters across multiple lines, wrap the first parenthesis first to the same tab stop as the method name.  Then wrap the first parameter onto the next line and indent to the next tab stop.  Wrap all other parameters to new lines and the same tab stop.  Wrap the closing parenthesis to a new line and to the same tab stop as the opening parenthesis.  The following example is considered proper within these guidelines.
+
+```csharp
+public  int Add
+            (
+                int x, 
+                int y
+            )          { return x+y; }
+```
+
+```csharp
+public  int Add
+            (
+                int x, 
+                int y
+            )
+{
+    return x+y;
+}
+```
+The following examples are not considered proper within these guidelines:
+```csharp
+public  int Add (int x, 
+                int y
+                )          { return x+y; }
+```
+
+```csharp
+public  int Add(int x, 
+                int y)
+{
+    return x+y;
+}
+```
+
 
 ### Whitespace
 
