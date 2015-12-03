@@ -129,7 +129,7 @@ Example:
     }});}();
 
 ## `controls`
-Defined as a JavaScript object containing named controls that are defined as components of the view adapter.  Each control may be defined inline to the parent view adapter definition or their definition may be obtained by AtomicJS by supplying an appropriate object on either `adapter` or `factory` property of the control's JavaScript object structure.
+Defined as a JavaScript object containing named controls that are defined as components of the view adapter.  Each control may be defined inline to the parent view adapter definition or their definition may be obtained by AtomicJS by supplying an appropriate object on either an `adapter` or a `factory` property of the control's JavaScript object structure.
 
 ## `events`
 Defined as a JavaScript array object containing a list of event names exposed by the view adapter.  Each named event is added by AtomicJS to the `on` property of the assembled view adapter as a `pub/sub` instance.  Consumers may register to listen to each event by calling the `listen` method of each.  Consumers may also stop listening to each event by calling the corresponding `ignore` method of each.
