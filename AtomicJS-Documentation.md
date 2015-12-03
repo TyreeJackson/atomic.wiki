@@ -30,7 +30,7 @@ The view adapter engine supports binding models to view adapters by way of an in
 
 If the view adapter is a container, when an observer is bound, the view adapter binds to the observed model and forwards the binding to all of it's child controls.  If the view adapter is a repeater, when an observer is bound, the view adapter binds to and iterates through the observed array and creates a cloned instance of it's item control template for each item in the array and binds the clone to the item.  If the view adapter is an input type control, when an observer is bound, the view adapter 2 way binds itself to the observed model.
 
-You can access a value from the observed model using standard object notation.  If the value located at a particular path is either an object or an array, then the value returned will be wrapped in an `observer`.  To access the natural value contained within the observer, simply call the return observer with no path specified.  The following calls on an observed model are all valid examples:
+You can access a value from the observed model using standard object notation.  If the value located at a particular path is either an object or an array, then the value returned will be wrapped in an `observer`.  To access the natural value contained within the observer, simply call the returned observer with no path specified.  The following calls on an observed model are all valid examples:
 
     function(observer)
     {
