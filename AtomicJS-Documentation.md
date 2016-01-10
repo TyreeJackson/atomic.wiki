@@ -150,7 +150,7 @@ Example:
 Defined as a JavaScript object containing custom functions to graft onto the assembled view adapter instance.  Functions defined here will be bound to the view adapter which can be accessed via the `this` keyword.
 > Note, if one of the custom functions is named `construct` then this function will be executed and removed from the view adapter after it has been fully assembled but before it is returned to its consumer.
 
-# Inline Child Control Definition Structure
+# Inline Child Control Definition Structure - *(repeater controls)*
 A child control defined inline within a View Adapter Definition can be defined with the same properties `controls`, `events` and `members` as the root View Adapter Definition.  In addition, a special type of repeater control may be defined with a `repeat` property instead of a `controls` property.
 
 ## `repeat`
