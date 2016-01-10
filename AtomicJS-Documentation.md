@@ -1,5 +1,5 @@
 # Introduction
-AtomicJS is designed to support building applications using the [Model-View-View Adapter-Controller (MVVAC)](http://tyreejackson.com/tag/m-v-va-c/) design pattern.  Applications are built on AtomicJS by creating controllers and view adapters in JavaScript, and models in JSON.  The default view adapter engine provided with AtomicJS will bind view adapters to views created using plain HTML5.  A unit testing adapter engine will be provided at some future date.  AtomicJS also provides a set of observer classes which provide wrappers that can be setup around models so that changes to the model can be observed and reacted to.  This is combined with the view adapter engine to provide 2 way data binding across view adapter controls.  All dependencies in AtomicJS are injected via constructor functions.  Concerns are well separated and thanks to the View-View Adapter relationship, mixing of logic and structure is avoided.  There is no need to add expressions, conditionals or other logic into the views (HTML).  The result is a principled but simple approach to building applications.
+AtomicJS is designed to support building applications using the [Model-View-View Adapter-Controller (MVVAC)](http://tyreejackson.com/tag/m-v-va-c/) design pattern.  Applications are built on AtomicJS by creating controllers and view adapters in JavaScript, and models in JSON.  The default view adapter engine provided with AtomicJS will bind view adapters to views created using plain HTML5.  A unit testing adapter engine will be provided at some future date.  AtomicJS also provides a set of `observer` classes which provide wrappers that can be setup around models so that changes to the model can be observed and reacted to.  This is combined with the view adapter engine to provide 2 way data binding across view adapter controls.  All dependencies in AtomicJS are injected via constructor functions.  Concerns are well separated and thanks to the View-View Adapter relationship, mixing of logic and structure is avoided.  There is no need to add expressions, conditionals or other logic into the views (HTML).  The result is a principled but simple approach to building applications.
 
 # Concepts
 The following concepts are promoted/utilized when building an application using AtomicJS.
@@ -14,7 +14,7 @@ A view adapter definition defines the structure of the view that it is expected 
 * `events` - list of events defined by the view adapter
 * `members` - list of methods defined by the view adapter
 
-Each component control of a view adapter is listed by key under the `controls` structure.  Controls themselves may contain nested controls under their own subset definition structure.
+Each component control of a view adapter is listed by key under the `controls` structure.  Controls themselves may contain nested controls under their own subset definition structure.  Some controls may be defined as a repeater type control, in which case they will contain a `repeat` structure in place of a `controls` structure.
 
 Events are a simple array containing a list of event names to be defined by the view adapter.  Consumers of the view adapter may listen to these events by access the event name as a key of the `on` property of the view adapter instance.
 
@@ -26,11 +26,11 @@ Members is a hash map that contain functions by key that are to be grafted onto 
 Typically, applications built on AtomicJS will be web applications that need to consume one or more back-end services.  In order to support construction of web applications that are fully separated from those back-end services, the construction of service proxies and mock service proxies are encouraged in order to allow for front-end design and development to proceed prior to any back-end development.  This allows for shorter sprints when working on the web application.  The objects and other parameter arguments and return values that are exchanged between the controller and the proxies can be tested and approved prior to starting design on the server side components.  Additionally, the definitions of the objects involved in those exchanges provide the blue prints for the back-end services and their contracts.
 
 ## 2-Way Data Binding
-The view adapter engine supports binding models to view adapters by way of an intermediary known as an observer.  Models are wrapped by an observer and then the observer instance is "bound" to the view adapters in a hierarchal fashion.  When changes are sent through the observer to the model, the observer notifies bound listeners of the changes.  During the binding, the observer monitors which properties the listener is getting values from and binds the listeners to each observed property.  This check is re-performed each time a listener is updated due to a change in a property value.
+The view adapter engine supports binding models to view adapters by way of an intermediary known as an `observer`.  Models are wrapped by an `observer` and then the `observer` instance is "bound" to the view adapters in a hierarchal fashion.  When changes are sent through the `observer` to the model, the `observer` notifies bound listeners of the changes.  During the binding, the `observer` monitors which properties the listener is getting values from and binds the listeners to each observed property.  This check is re-performed each time a listener is updated due to a change in a property value.
 
-If the view adapter is a container, when an observer is bound, the view adapter binds to the observed model and forwards the binding to all of it's child controls.  If the view adapter is a repeater, when an observer is bound, the view adapter binds to and iterates through the observed array and creates a cloned instance of it's item control template for each item in the array and binds the clone to the item.  If the view adapter is an input type control, when an observer is bound, the view adapter 2 way binds itself to the observed model.
+If the view adapter is a container, when an `observer` is bound, the view adapter binds to the observed model and forwards the binding to all of it's child controls.  If the view adapter is a repeater, when an `observer` is bound, the view adapter binds to and iterates through the observed array and creates a cloned instance of it's item control template for each item in the array and binds the clone to the item.  If the view adapter is an input type control, when an `observer` is bound, the view adapter 2 way binds itself to the observed model.
 
-You can access a value from the observed model using standard object notation.  If the value located at a particular path is either an object or an array, then the value returned will be wrapped in an `observer`.  To access the natural value contained within the observer, simply call the returned observer with no path specified.  The following calls on an observed model are all valid examples:
+You can access a value from the observed model using standard object notation.  If the value located at a particular path is either an object or an array, then the value returned will be wrapped in an `observer`.  To access the natural value contained within the `observer`, simply call the return `observer` with no path specified.  The following calls on an observed model are all valid examples:
 
     function(observer)
     {
@@ -149,6 +149,38 @@ Example:
 ## `members`
 Defined as a JavaScript object containing custom functions to graft onto the assembled view adapter instance.  Functions defined here will be bound to the view adapter which can be accessed via the `this` keyword.
 > Note, if one of the custom functions is named `construct` then this function will be executed and removed from the view adapter after it has been fully assembled but before it is returned to its consumer.
+
+# Inline Child Control Definition Structure
+A child control defined inline within a View Adapter Definition can be defined with the same properties `controls`, `events` and `members` as the root View Adapter Definition.  In addition, a special type of repeater control may be defined with a `repeat` property instead of a `controls` property.
+
+## `repeat`
+Defined as a JavaScript object containing one or more templates that are to be repeated within the repeater control for each item in a list bound to the repeater control.  Each template declaration is a standard container child control declaration and may contain the standard `controls`, `events` and `members` structure properties like any other container control.  Additionally, each template declaration is required to provide a `getKey` property defining a function that accepts an `observer` object of an item that the clone will be bound to and returns a unique key to be used for the id of the cloned template control.  Also, each template may optionally define a `skipItem` property defining a function that accepts an `observer` object of an item that the clone will be bound to an returns a boolean indicating whether or not to skip the cloning the template for that item.
+
+Example:
+
+    exampleList:
+    {
+        repeat:
+        {
+            exampleListTemplate:
+            {
+                getKey:     function(item){ return "exampleItem-"+item().id; },
+                skipItem:   function(item){ return item().isDeleted; }
+                controls:
+                {
+                    exampleLabel:   { bindTo: "label" },
+                    exampleValue:   { bindTo: "value" }
+                }
+            }
+        },
+        bindTo: "listOfExampleItems"
+    }
+
+### getKey - `function(item){}`
+This property is required on repeater item template declarations and must define a function that accepts an `observer` wrapped item that the clone is to be bound to and returns a unique key to be used for the id of the cloned template control for the item specified.
+
+### skipItem - `function(item){}`
+This property is optional on repeater item template declarations.  When present, it should define a function that accepts an `observer` wrapped item that the clone is to be bound to and returns a boolean indicating whether or not to skip cloning the template for the item specified.
 
 ## Initializers - Properties
 The following list of initializers are properties that can be defined with in a control portion of a view adapter definition.  Defining any of these properties will initialize the corresponding property on its control instance within the view adapter instance.
