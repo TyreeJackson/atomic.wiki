@@ -16,11 +16,11 @@ A view adapter definition defines the structure of the view that it is expected 
 
 Each component control of a view adapter is listed by key under the `controls` structure.  Controls themselves may contain nested controls under their own subset definition structure.  Some controls may be defined as a repeater type control, in which case they will contain a `repeat` structure in place of a `controls` structure.
 
-Events are a simple array containing a list of event names to be defined by the view adapter.  Consumers of the view adapter may listen to these events by access the event name as a key of the `on` property of the view adapter instance.
+Events are a simple array containing a list of event names to be defined by the view adapter.  Consumers of the view adapter may listen to these events by accessing the event name as a key of the `on` property of the view adapter instance.
 
 Members is a hash map that contain functions by key that are to be grafted onto the view adapter instances created from the adapter definition.  These functions are bound to the view adapter instance which is accessible via the `this` keyword.
 
-> Note that the instance of the root view adapter defined within a view adapter definition class is accessible view a scoped parameter defined in the class' function signature (generally named `viewAdapter`, `controlViewAdapter` or `appViewAdapter` by recommended convention).
+> Note that the instance of the root view adapter defined within a view adapter definition class is accessible via a scoped parameter defined in the class' function signature (generally named `viewAdapter`, `controlViewAdapter` or `appViewAdapter` by recommended convention).
 
 ## Service proxying
 Typically, applications built on AtomicJS will be web applications that need to consume one or more back-end services.  In order to support construction of web applications that are fully separated from those back-end services, the construction of service proxies and mock service proxies are encouraged in order to allow for front-end design and development to proceed prior to any back-end development.  This allows for shorter sprints when working on the web application.  The objects and other parameter arguments and return values that are exchanged between the controller and the proxies can be tested and approved prior to starting design on the server side components.  Additionally, the definitions of the objects involved in those exchanges provide the blue prints for the back-end services and their contracts.
