@@ -1,3 +1,4 @@
+<style>.indent { padding-left: 5em; }</style>
 # Introduction
 AtomicJS is designed to support building applications using the [Model-View-View Adapter-Controller (MVVAC)](http://tyreejackson.com/tag/m-v-va-c/) design pattern.  Applications are built on AtomicJS by creating controllers and view adapters in JavaScript, and models in JSON.  The default view adapter engine provided with AtomicJS will bind view adapters to views created using plain HTML5.  A unit testing adapter engine will be provided at some future date.  AtomicJS also provides a set of `observer` classes which provide wrappers that can be setup around models so that changes to the model can be observed and reacted to.  This is combined with the view adapter engine to provide 2 way data binding across view adapter controls.  All dependencies in AtomicJS are injected via constructor functions.  Concerns are well separated and thanks to the View-View Adapter relationship, mixing of logic and structure is avoided.  There is no need to add expressions, conditionals or other logic into the views (HTML).  The result is a principled but simple approach to building applications.
 
@@ -168,12 +169,12 @@ Example:
                 skipItem:   function(item){ return item().isDeleted; }
                 controls:
                 {
-                    exampleLabel:   { bindTo: "label" },
-                    exampleValue:   { bindTo: "value" }
+                    exampleLabel:   { bind: "label" },
+                    exampleValue:   { bind: "value" }
                 }
             }
         },
-        bindTo: "listOfExampleItems"
+        bind:   "listOfExampleItems"
     }
 
 ### getKey - `function(item){}`
@@ -199,21 +200,7 @@ Example:
     };
 
 
-### bindAs - `function(item){}`
-If specified, a function defined on this property will be called with an observed model whenever one has been bound to the control.  The `item` parameter will contain an `observer` which can be used to return a custom formatted value to use as the bound value for the control.  The item will either be the observed model that has been bound to the control or a property of the observed model indicated by the `bindTo` property on the control definition if specified.
-
-Example:
-
-    var viewAdapterDefinition   =
-    {
-        controls:
-        {
-            nameLabel: { bindAs: function(item) { return item().firstName + " " + item().lastName; } }
-        }
-    };
-
-
-### bindingRoot - `boolean`
+### isDataRoot - `boolean`
 Setting this property indicates that it expects to have an observed model directly bound to it instead of participating in the data binding of a parent view adapter.  Normally, when an observed model has been bound to a view adapter, if the view adapter is a container or repeater, then the binding is shared with all of the view adapter's child controls.  Set this property to true when you expect a specific control to receive its own observed model to bind to.
 
 Example:
@@ -222,13 +209,17 @@ Example:
     {
         controls:
         {
-            exampleControl: { bindingRoot: true }
+            exampleControl: { isDataRoot: true }
         }
     };
 
 
-### bindSource - `string`
-This property specifies which property of the observed model that the control should obtain its source data from.  This property is used is conjunction with the `bindSourceValue` and `bindSourceText` properties to obtain the correct values to use for options in controls like drop downs, type aheads and other multi value option controls.
+### bind - multiple options
+There are multiple options that can be specified for the bind initializer.  They are as follows:
+
+<section class="indent">
+#### bind - `string`
+If a string is provided for the bind initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
 
 Example:
 
@@ -236,13 +227,13 @@ Example:
     {
         controls:
         {
-            lookupList: { bindSource: "lookupData" }
+            exampleControl: { bind: "exampleProperty" }
         }
     };
 
 
-### bindSourceValue - `string`
-Given a source object obtained from the property of an observed model specified by the corresponding `bindSource` property, this property specifies which property of the source object should be used to indicate the value of the option in controls like drop downs, type aheads and other multi value option controls.
+#### bind - `function(item){}`
+If specified, a function defined on this property will be called with an observed model whenever one has been bound to the control.  The `item` parameter will contain an `observer` which can be used to return a custom formatted value to use as the bound value for the control.  Any property paths accessed in the item will be monitored by the observer and any changes to the values in the observed model of those paths will cause this function to be re-executed.
 
 Example:
 
@@ -250,13 +241,89 @@ Example:
     {
         controls:
         {
-            exampleControl: { bindSourceValue: "lookupId" }
+            // This function will be called whenever the firstName or lastName property changes in the model
+            nameLabel: { bind: function(item) { return item("firstName") + " " + item("lastName"); } }
         }
     };
 
 
-### bindSourceText - `string`
-Given a source object obtained from the property of an observed model specified by the corresponding `bindSource` property, this property specifies which property of the source object should be used to indicate the descriptor of the option in controls like drop downs, type aheads and other multi value option controls.
+#### bind - object {}
+There are multiple options that can be specified for the object based bind initializer.  They are as follows:
+
+<section class="indent">
+##### items - multiple options
+There are multiple options that can be specified for the items property of the object based bind initializer.  They are as follows:
+
+<section class="indent">
+###### items - `string`
+This property specifies which property of the observed model that the control should obtain its source data from.  Typically this option is used when the property of the observed model contains an array of primitive values.
+
+Example:
+
+    var observedModel           = 
+    new observer
+    ({
+        lookupData: ['item1', 'item2', 'item3']
+    });
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            lookupList: { bind: { items: "lookupData" } }
+        }
+    };
+
+
+###### items - `object`
+This property contains several properties that specify how to bind a control option list to an observed model.  Typically this option is used when the property of the observed model contains an array of object values.
+
+<section class="indent">
+###### to - `string`
+This property specifies which property of the observed model that the control should obtain its source data from.
+
+###### text - `string`
+This property specifies which property of each object in the source data array should be bound to obtain the friendly display value of the object.
+
+###### value - `string`
+This property specifies which property of each object in the source data array should be bound to obtain the raw value of the object.
+</section>
+
+Example: 
+
+    var observedModel           =
+    new observer
+    ({
+        lookupData: 
+        [
+            { id: 1, description: 'item1' },
+            { id: 2, description: 'item2' },
+            { id: 3, description: 'item3' }
+        ]
+    });
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            lookupList:
+            {
+                bind: { items: { to: "lookupData", text: "description", value: "id" } }
+            }
+        }
+    };
+
+
+
+</section>
+
+
+##### value - multiple options
+There are multiple options that can be specified for the value property of the object based bind initializer.  They are as follows:
+
+<section class="indent">
+###### value - `string`
+If a string is provided for the value initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
 
 Example:
 
@@ -264,13 +331,13 @@ Example:
     {
         controls:
         {
-            exampleControl: { bindSourceValue: "lookupDescription" }
+            exampleControl: { bind: { value: "exampleProperty" } }
         }
     };
 
 
-### bindTo - `string`
-This property specifies which property to read and write to when an observed model has been bound to the control.  If this property is not specified, then the control is directly bound to the observed model itself.  The property of the observed model specified here is passed to the `bindAs` function if both are specified.  Otherwise, if only the `bindAs` definition function is specified then the bound observed model is passed to that function.
+###### value - `function(item){}`
+If specified, a function defined on this property will be called with an observed model whenever one has been bound to the control.  The `item` parameter will contain an `observer` which can be used to return a custom formatted value to use as the bound value for the control.  Any property paths accessed in the item will be monitored by the observer and any changes to the values in the observed model of those paths will cause this function to be re-executed.
 
 Example:
 
@@ -278,12 +345,66 @@ Example:
     {
         controls:
         {
-            exampleControl: { bindTo: "exampleProperty" }
+            // This function will be called whenever the firstName or lastName property changes in the model
+            nameLabel: { bind: { value: function(item) { return item("firstName") + " " + item("lastName"); } } }
         }
     };
 
 
-### updateon - `[string]`
+###### value - `object`
+This property contains several properties that specify how to bind a control value to an observed model.  Typically this option is used when the property of the observed model contains an array of object values.
+
+<section class="indent">
+###### to - multiple options
+There are multiple options that can be specified for the value property of the object based bind initializer.  They are as follows:
+
+<section class="indent">
+###### to - `string`
+If a string is provided for the value initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
+
+Example:
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            exampleControl: { bind: { value: { to: "exampleProperty" } } }
+        }
+    };
+
+
+###### to - `function(item){}`
+If specified, a function defined on this property will be called with an observed model whenever one has been bound to the control.  The `item` parameter will contain an `observer` which can be used to return a custom formatted value to use as the bound value for the control.  Any property paths accessed in the item will be monitored by the observer and any changes to the values in the observed model of those paths will cause this function to be re-executed.
+
+Example:
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            // This function will be called whenever the firstName or lastName property changes in the model
+            nameLabel: { bind: { value: { to: function(item) { return item("firstName") + " " + item("lastName"); } } } }
+        }
+    };
+
+
+</section>
+
+###### root - `string`
+This initializer property specifies a property on the observed model to react to not just the direct property itself but also to changes to the values of any nested properties of the property.
+
+Example:
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            exampleControl: { bind: { value: { to: function(item){return new Date(); }, root: "sampleData" } } }
+        }
+    };
+
+
+###### updateon - `array [string]`
 By default, when a input type control is bound to an observed model, the control listens to the `change` event of the control on the view.  When an array of strings is specified on this property, then the control listens to the events named in the values of this array *instead* of the `change` event.
 
 Example:
@@ -292,10 +413,55 @@ Example:
     {
         controls:
         {
-            exampleTextboxControl: { updateon: ["change", "keydown", "keyup"] }
+            exampleControl:
+            {
+                bind:
+                {
+                    value:
+                    {
+                        to:         "exampleProperty",
+                        updateon:   ["keyup", "keydown", "change"]
+                    }
+                }
+            }
         }
     };
 
+
+###### onupdate - `function (){}` *requires `to` property to not be specified*
+Any function specified to this property will be called whenever the parent control's bound property of the observed model is changed.
+
+    var viewAdapterDefinition   =
+    {
+        controls:
+        {
+            container:
+            {
+                bind:       "sampleData",
+                controls:
+                {
+                    exampleControl:
+                    {
+                        bind:
+                        {
+                            value:
+                            {
+                                // do something when the sampleData property of the observed model is updated
+                                onupdate: function(item){  }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+
+
+
+</section>
+</section>
+</section>
+</section>
 
 # Initializers - Special Events
 These special events currently can only be assigned from the control definition.  A function can be supplied for each initializer in this category.
@@ -688,3 +854,4 @@ Example:
 ## Methods [input types only]
 
 ### select()
+
