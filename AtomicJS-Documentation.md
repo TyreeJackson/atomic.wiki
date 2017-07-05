@@ -218,6 +218,7 @@ Example:
 There are multiple options that can be specified for the bind initializer.  They are as follows:
 
 <section class="indent">
+
 #### bind - `string`
 If a string is provided for the bind initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
 
@@ -251,10 +252,12 @@ Example:
 There are multiple options that can be specified for the object based bind initializer.  They are as follows:
 
 <section class="indent">
+
 ##### items - multiple options
 There are multiple options that can be specified for the items property of the object based bind initializer.  They are as follows:
 
 <section class="indent">
+
 ###### items - `string`
 This property specifies which property of the observed model that the control should obtain its source data from.  Typically this option is used when the property of the observed model contains an array of primitive values.
 
@@ -279,6 +282,7 @@ Example:
 This property contains several properties that specify how to bind a control option list to an observed model.  Typically this option is used when the property of the observed model contains an array of object values.
 
 <section class="indent">
+
 ###### to - `string`
 This property specifies which property of the observed model that the control should obtain its source data from.
 
@@ -322,6 +326,7 @@ Example:
 There are multiple options that can be specified for the value property of the object based bind initializer.  They are as follows:
 
 <section class="indent">
+
 ###### value - `string`
 If a string is provided for the value initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
 
@@ -355,10 +360,12 @@ Example:
 This property contains several properties that specify how to bind a control value to an observed model.  Typically this option is used when the property of the observed model contains an array of object values.
 
 <section class="indent">
+
 ###### to - multiple options
 There are multiple options that can be specified for the value property of the object based bind initializer.  They are as follows:
 
 <section class="indent">
+
 ###### to - `string`
 If a string is provided for the value initializer, then it specifies which property to read and write to on the observed model for the value of this control.  As the value of the property changes in the model, the value on this control is also updated.  Likewise, as the value on this control changes, the value of this property in the model is also updated.
 
